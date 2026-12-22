@@ -164,11 +164,11 @@
           }
           return months;
         }
-        const inc2425 = { stipendio_lordo: 'D', entrate_nonna: 'E', altre_entrate: 'F', entrate_genitori: 'G' };
-        out.profiles.lella.years['2024'] = { status: 'actual', months: buildLellaYear(4, 'B', inc2425), extras: [] };
-        out.profiles.lella.years['2025'] = { status: 'actual', months: buildLellaYear(54, 'B', inc2425), extras: [] };
-        const inc2026 = { stipendio_lordo: 'E', altre_entrate: 'F', entrate_genitori: 'G' };
-        out.profiles.lella.years['2026'] = { status: 'forecast', months: buildLellaYear(104, 'C', inc2026), extras: [] };
+        const inc2526 = { stipendio_lordo: 'D', entrate_nonna: 'E', altre_entrate: 'F', entrate_genitori: 'G' };
+        out.profiles.lella.years['2025'] = { status: 'actual', months: buildLellaYear(4, 'B', inc2526), extras: [] };
+        out.profiles.lella.years['2026'] = { status: 'actual', months: buildLellaYear(54, 'B', inc2526), extras: [] };
+        const inc2027 = { stipendio_lordo: 'E', altre_entrate: 'F', entrate_genitori: 'G' };
+        out.profiles.lella.years['2027'] = { status: 'forecast', months: buildLellaYear(104, 'C', inc2027), extras: [] };
       }
 
       return { ok: true, state: out };
