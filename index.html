@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#070b14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Vins Finance">
+  <meta name="description" content="Vins Finance · finanze personali di Vins e Lella, offline nel browser.">
+  <title>Vins Finance</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2334d399'/%3E%3Cpath d='M16 20l16 28 16-28' fill='none' stroke='%23052e22' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' rx='45' fill='%2334d399'/><path d='M45 56l60 78 60-78' fill='none' stroke='%23052e22' stroke-width='18' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-profile="vins">
+  <a class="skip-link" href="#view">Vai al contenuto</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Barra laterale">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg>
+        </span>
+        <div class="brand-text">
+          <strong class="brand-name">Vins Finance</strong>
+          <span class="brand-sub">Finanze di casa · offline</span>
+        </div>
+      </div>
+
+      <div class="side-section">
+        <span class="side-label">Profili</span>
+        <div id="profile-switch" class="profile-switch"></div>
+      </div>
+
+      <div class="side-section side-section--grow">
+        <span class="side-label">Sezioni</span>
+        <nav id="side-nav" class="side-nav" aria-label="Sezioni dell'app"></nav>
+      </div>
+
+      <div id="side-foot" class="side-foot"></div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="mobile-brand">Vins Finance</span>
+          <div id="top-context" class="top-context"></div>
+        </div>
+        <div class="topbar-right">
+          <div id="save-state" class="save-pill" role="status" aria-live="polite"></div>
+          <div id="mobile-profile" class="mobile-profile"></div>
+        </div>
+      </header>
+
+      <main id="view" class="view" tabindex="-1"></main>
+    </div>
+
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Navigazione principale"></nav>
+  </div>
+
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+  <div id="modal-root"></div>
+
+  <input type="file" id="file-json" accept=".json,application/json" hidden aria-hidden="true" tabindex="-1">
+  <input type="file" id="file-xlsx" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" hidden aria-hidden="true" tabindex="-1">
+
+  <noscript>
+    <div class="noscript">Vins Finance ha bisogno di JavaScript per funzionare. Attivalo nel browser e ricarica la pagina.</div>
+  </noscript>
+
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/initial-data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/original-import.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/ui-helpers.js"></script>
+  <script src="js/views-dashboard.js"></script>
+  <script src="js/views-movimenti.js"></script>
+  <script src="js/views-budget.js"></script>
+  <script src="js/views-analisi.js"></script>
+  <script src="js/views-previsione.js"></script>
+  <script src="js/views-dati.js"></script>
+
+  <!-- Supabase JS (sincronizzazione cloud) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Configurazione utente Supabase (inline per evitare problemi di caricamento file) -->
+  <script>
+    window.VF_SYNC_CONFIG = {
+      url: 'https://tnlknllnwtfsfjrzfeiq.supabase.co',
+      anonKey: 'sb_publishable_v5Xty_MmbEW-wP9sKXsTdQ_JpJAwW44'
+    };
+  </script>
+  <script src="js/sync.js"></script>
+
+  <script src="js/app.js"></script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(function () { });
+    }
+  </script>
+</body>
+</html>
