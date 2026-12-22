@@ -128,10 +128,6 @@
           return { months: months, extras: extras };
         }
 
-        const e2023 = { spesa: 'M', affitto: 'O', luce: 'R', gas: 'S', internet: 'Z', telefono: 'AB', altro: 'AC' };
-        const y23 = buildVinsYear(7, e2023, 'L', 'AF', null, null, null, [19, 20], 'L', null);
-        out.profiles.vins.years['2023'] = { status: 'actual', months: y23.months, extras: y23.extras };
-
         const e2024 = { spesa: 'AB', affitto: 'AC', luce: 'AD', gas: 'AE', internet: 'AF', spese_mediche: 'AG', telefono: 'AH', altro: 'AI', 'vacanze-viaggi': 'AJ' };
         const y24 = buildVinsYear(48, e2024, 'Z', 'AM', null, null, null, [60, 61], 'Z', null);
         out.profiles.vins.years['2024'] = { status: 'actual', months: y24.months, extras: y24.extras };
