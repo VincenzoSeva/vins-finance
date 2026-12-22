@@ -1270,3 +1270,19 @@ button { -webkit-tap-highlight-color: transparent; }
 .nb-tax { background: var(--rose); }
 .nb-legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: .72rem; color: var(--text-2); }
 .nb-legend .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+
+/* ---------- Topbar su schermi stretti (iPhone) ---------- */
+@media (max-width: 900px) {
+  .topbar { padding: 8px 12px; gap: 8px; }
+  .topbar-left { flex: 0 1 auto; min-width: 0; overflow: hidden; }
+  .mobile-brand { overflow: hidden; text-overflow: ellipsis; }
+  .save-pill { padding: 0 8px; }
+  .mp-btn { padding: 0 7px 0 3px; }
+}
+@media (max-width: 480px) {
+  .mobile-brand { display: none; }
+  .save-pill { font-size: .66rem; }
+}
+@media (pointer: coarse) {
+  .mp-btn { min-height: 44px; }
+}
