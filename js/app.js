@@ -205,8 +205,6 @@
     document.body.setAttribute('data-profile', p);
     const ps = document.getElementById('profile-switch');
     if (ps) ps.innerHTML = profileSwitchHtml(false);
-    const mp = document.getElementById('mobile-profile');
-    if (mp) mp.innerHTML = profileSwitchHtml(true);
     const sn = document.getElementById('side-nav');
     if (sn) sn.innerHTML = sidebarNavHtml();
     const bn = document.getElementById('bottom-nav');
@@ -225,6 +223,13 @@
     renderChrome();
     const v = VF.views[st.ui.tab];
     view.innerHTML = v.render();
+    const head = view.querySelector('.view-head');
+    if (head) {
+      const holder = document.createElement('div');
+      holder.className = 'view-head-profile';
+      holder.innerHTML = profileSwitchHtml(true);
+      head.appendChild(holder);
+    }
     view.onclick = v.onClick ? function (e) { v.onClick(e); } : null;
     view.oninput = v.onInput ? function (e) { v.onInput(e); } : null;
     view.onchange = v.onChange ? function (e) { v.onChange(e); } : null;
