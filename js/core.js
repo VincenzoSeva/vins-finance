@@ -22,7 +22,7 @@
       budgets: { vins: { total: 0, categories: {} }, lella: { total: 0, categories: {} } },
       ui: {
         profile: 'vins',
-        year: { vins: '2026', lella: '2025' },
+        year: { vins: '2026', lella: '2026' },
         month: { vins: 11, lella: 11 },
         budgetMonth: { vins: 11, lella: 11 },
         tab: 'dashboard',
@@ -30,7 +30,7 @@
         showAllCats: false,
         budgetTab: 'categorie',
         sim: { vins: null, lella: null },
-        compare: { vins: { a: '2025', b: '2026' }, lella: { a: '2024', b: '2025' } }
+        compare: { vins: { a: '2025', b: '2026' }, lella: { a: '2025', b: '2026' } }
       }
     };
   };
@@ -110,7 +110,7 @@
     if (ui.analisiTab !== 'previsione') ui.analisiTab = 'confronto';
     if (ui.budgetTab !== 'totale') ui.budgetTab = 'categorie';
     ui.showAllCats = !!ui.showAllCats;
-    ui.year = Object.assign({ vins: '2026', lella: '2025' }, ui.year || {});
+    ui.year = Object.assign({ vins: '2026', lella: '2026' }, ui.year || {});
     ui.month = Object.assign({ vins: 11, lella: 11 }, ui.month || {});
     ui.budgetMonth = Object.assign({ vins: 11, lella: 11 }, ui.budgetMonth || {});
     ['vins', 'lella'].forEach(function (p) {
