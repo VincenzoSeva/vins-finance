@@ -63,6 +63,29 @@
   <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="false"></div>
   <div id="modal-root"></div>
 
+  <!-- Gate di accesso: richiede il login prima di usare l'app -->
+  <div id="auth-gate" class="auth-gate" hidden>
+    <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <div class="auth-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg>
+        </span>
+        <strong>Vins Finance</strong>
+      </div>
+      <h1 id="auth-title">Accedi</h1>
+      <p class="auth-sub">Inserisci email e password per entrare.</p>
+      <div class="auth-fields">
+        <input id="gate-email" class="input" type="email" placeholder="email@example.com" autocomplete="username" autocapitalize="none">
+        <input id="gate-password" class="input" type="password" placeholder="Password" autocomplete="current-password">
+      </div>
+      <p id="gate-error" class="auth-error" hidden></p>
+      <div class="auth-actions">
+        <button id="gate-login" type="button" class="btn btn-primary btn-block">Accedi</button>
+        <button id="gate-signup" type="button" class="btn btn-ghost btn-block">Crea account</button>
+      </div>
+    </div>
+  </div>
+
   <input type="file" id="file-json" accept=".json,application/json" hidden aria-hidden="true" tabindex="-1">
   <input type="file" id="file-xlsx" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" hidden aria-hidden="true" tabindex="-1">
 
