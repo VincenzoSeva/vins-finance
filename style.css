@@ -1324,3 +1324,32 @@ button { -webkit-tap-highlight-color: transparent; }
 .brand-sub { font-size: .72rem; }
 .side-local { font-size: .72rem; }
 .side-foot p { font-size: .74rem; }
+
+/* ---------- Aggiunta spesa rapida: FAB + pannello ---------- */
+.fab { display: none; }
+@media (max-width: 900px) {
+  .fab {
+    display: flex; align-items: center; justify-content: center;
+    position: fixed; right: 16px; bottom: calc(78px + env(safe-area-inset-bottom));
+    width: 56px; height: 56px; border-radius: 50%; border: 0; z-index: 35;
+    background: var(--accent); color: var(--accent-ink);
+    box-shadow: 0 14px 32px -10px rgba(var(--accent-rgb), .9), inset 0 1px 0 rgba(255, 255, 255, .25);
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: transform .1s ease;
+  }
+  .fab:active { transform: scale(.94); }
+  .quick-sheet.modal {
+    position: fixed; left: 0; right: 0; bottom: 0; top: auto; margin: 0;
+    width: auto; max-width: none; max-height: 88vh;
+    border-radius: 18px 18px 0 0; border-bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    animation: sheet-in .22s ease both;
+  }
+}
+@keyframes sheet-in { from { opacity: .6; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+.qs-sub { margin: 0 0 12px; color: var(--muted); font-size: .8rem; }
+.qs-body .field-block { margin-bottom: 10px; }
+.qs-body .field-label { display: block; margin-bottom: 5px; font-size: .74rem; font-weight: 650; color: var(--text-2); }
+.money-input--lg .amount { font-size: 1.5rem; font-weight: 750; }
+.qs-actions { padding-bottom: 16px; }
+.qs-actions .btn-primary { flex: 1 1 auto; justify-content: center; }
