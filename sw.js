@@ -1,5 +1,5 @@
 ﻿/* Vins Finance - Service Worker per installazione PWA e uso offline */
-const CACHE = 'vins-finance-v9';
+const CACHE = 'vins-finance-v10';
 const ASSETS = [
   './index.html',
   './style.css',
@@ -12,7 +12,6 @@ const ASSETS = [
   './js/views-movimenti.js',
   './js/views-budget.js',
   './js/views-analisi.js',
-  './js/views-previsione.js',
   './js/views-dati.js',
   './js/app.js',
   './js/initial-data.js',
