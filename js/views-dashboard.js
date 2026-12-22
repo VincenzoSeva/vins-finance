@@ -76,7 +76,6 @@
         kpis += kpi('Risparmio netto', VF.eur(st.saving), 'Entrate − uscite', 'sparkles', st.saving >= 0 ? 'kpi--good' : 'kpi--bad');
         kpis += kpi('Tasso di risparmio', VF.pct(st.rate), 'Quota di entrate non spese', 'analysis', st.rate != null && st.rate >= 0.2 ? 'kpi--good' : (st.rate != null && st.rate < 0 ? 'kpi--bad' : ''));
         kpis += kpi('Ticket', VF.eur(st.ticket), 'Registrati a parte · non entrano nel netto', 'info', 'kpi--amber');
-        kpis += kpi('Saldo cumulato', VF.eur(VF.cumulativeEnd(p, y)), 'Fine ' + y + ' · saldo iniziale ' + VF.eur(VF.state.startBalances[p]), 'budget');
       } else {
         kpis += kpi('Entrate lorde', VF.eur(st.income), 'Stipendio, genitori, nonna e altre', 'wallet');
         kpis += kpi('Tasse', VF.eur(st.tax), 'Trattenute sullo stipendio lordo', 'file', 'kpi--rose');
@@ -84,7 +83,6 @@
         kpis += kpi('Uscite', VF.eur(st.expense), 'Media ' + VF.eur(ins.avgExpense) + ' al mese', 'trend', 'kpi--rose');
         kpis += kpi('Risparmio netto', VF.eur(st.saving), 'Entrate nette − uscite', 'sparkles', st.saving >= 0 ? 'kpi--good' : 'kpi--bad');
         kpis += kpi('Tasso di risparmio', VF.pct(st.rate), 'Sulle entrate nette', 'analysis', st.rate != null && st.rate >= 0.2 ? 'kpi--good' : (st.rate != null && st.rate < 0 ? 'kpi--bad' : ''));
-        kpis += kpi('Saldo cumulato', VF.eur(VF.cumulativeEnd(p, y)), 'Fine ' + y + ' · saldo iniziale ' + VF.eur(VF.state.startBalances[p]), 'budget');
       }
 
       const dd = donutData(p, y, st);
