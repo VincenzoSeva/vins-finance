@@ -1,5 +1,5 @@
 ﻿/* Vins Finance - Service Worker per installazione PWA e uso offline */
-const CACHE = 'vins-finance-v4';
+const CACHE = 'vins-finance-v5';
 const ASSETS = [
   './index.html',
   './style.css',
@@ -19,7 +19,8 @@ const ASSETS = [
   './js/original-import.js',
   './js/sync.js',
   './js/sync-config.js',
-  './vendor/xlsx.full.min.js'
+  './vendor/xlsx.full.min.js',
+  './assets/vins.jpg'
 ];
 
 self.addEventListener('install', function (event) {
