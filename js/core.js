@@ -17,7 +17,6 @@
     return {
       version: 1,
       profiles: data.profiles,
-      startBalances: { vins: VF.num(data.defaultStartBalances.vins), lella: VF.num(data.defaultStartBalances.lella) },
       budgets: { vins: { total: 0, categories: {} }, lella: { total: 0, categories: {} } },
       ui: {
         profile: 'vins',
@@ -90,9 +89,6 @@
         prof.years[y] = yd;
       });
     });
-
-    out.startBalances = Object.assign({ vins: 0, lella: 0 }, out.startBalances || {});
-    ['vins', 'lella'].forEach(function (p) { out.startBalances[p] = VF.round2(out.startBalances[p]); });
 
     if (!out.budgets || typeof out.budgets !== 'object') out.budgets = {};
     ['vins', 'lella'].forEach(function (p) {
@@ -287,22 +283,6 @@
     };
   };
 
-  VF.cumulativeEnd = function (p, y) {
-    let bal = VF.num(VF.state.startBalances[p]);
-    VF.years(p).map(Number).filter(function (yy) { return yy > 2023 && yy <= Number(y); }).sort(function (a, b) { return a - b; })
-      .forEach(function (yy) { bal += VF.yearStats(p, String(yy)).saving; });
-    return VF.round2(bal);
-  };
-
-  /* Saldo cumulato fino alla fine del mese i dell'anno y */
-  VF.balanceAtMonth = function (p, y, i) {
-    let bal = VF.cumulativeEnd(p, String(Number(y) - 1));
-    const yd = VF.yearData(p, y);
-    if (!yd) return VF.round2(bal);
-    for (let k = 0; k <= i && k < 12; k++) bal += VF.savingOf(yd.months[k]);
-    return VF.round2(bal);
-  };
-
   VF.expenseByCategory = function (p, y) {
     const t = {};
     VF.yearData(p, y).months.forEach(function (m) {
@@ -477,11 +457,11 @@
       const wb = XLSX.utils.book_new();
 
       // Riepilogo
-      const righe = [['Profilo', 'Anno', 'Stato', 'Entrate lorde', 'Tasse', 'Entrate nette', 'Uscite', 'Ticket', 'Risparmio netto', 'Tasso risparmio', 'Saldo a fine anno']];
+      const righe = [['Profilo', 'Anno', 'Stato', 'Entrate lorde', 'Tasse', 'Entrate nette', 'Uscite', 'Ticket', 'Risparmio netto', 'Tasso risparmio']];
       ['vins', 'lella'].forEach(function (p) {
         VF.years(p).forEach(function (y) {
           const s = VF.yearStats(p, y);
-          righe.push([VF.PROFILES[p].fullName, Number(y), VF.isForecast(p, y) ? 'Previsione' : 'Reali', VF.round2(s.income), VF.round2(s.tax), VF.round2(s.incomeNet), VF.round2(s.expense), VF.round2(s.ticket), VF.round2(s.saving), s.rate == null ? '' : VF.round2(s.rate), VF.round2(VF.cumulativeEnd(p, y))]);
+          righe.push([VF.PROFILES[p].fullName, Number(y), VF.isForecast(p, y) ? 'Previsione' : 'Reali', VF.round2(s.income), VF.round2(s.tax), VF.round2(s.incomeNet), VF.round2(s.expense), VF.round2(s.ticket), VF.round2(s.saving), s.rate == null ? '' : VF.round2(s.rate)]);
         });
       });
       XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(righe), 'Riepilogo');
