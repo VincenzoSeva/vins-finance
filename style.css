@@ -1266,3 +1266,13 @@ button { -webkit-tap-highlight-color: transparent; }
 .money-input--lg .amount { font-size: 1.5rem; font-weight: 750; }
 .qs-actions { padding-bottom: 16px; }
 .qs-actions .btn-primary { flex: 1 1 auto; justify-content: center; }
+
+/* ---------- Dal lordo al netto (Lella) ---------- */
+.netto-breakdown { margin-top: 12px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: rgba(148, 163, 184, .04); }
+.nb-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: .74rem; font-weight: 650; color: var(--text-2); margin-bottom: 7px; }
+.nb-rate { font-weight: 500; color: var(--muted); font-size: .7rem; }
+.nb-bar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: rgba(148, 163, 184, .12); margin-bottom: 7px; }
+.nb-net { background: var(--accent); }
+.nb-tax { background: var(--rose); }
+.nb-legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: .72rem; color: var(--text-2); }
+.nb-legend .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 4px; }
