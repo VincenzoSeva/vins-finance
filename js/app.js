@@ -308,8 +308,66 @@
     });
   }
 
+  /* ---------- gate di accesso ---------- */
+  function showAuthGate(show) {
+    const gate = document.getElementById('auth-gate');
+    if (!gate) return;
+    gate.hidden = !show;
+    if (show) {
+      gateError('');
+      const email = document.getElementById('gate-email');
+      const pass = document.getElementById('gate-password');
+      if (email && !email.value) email.focus();
+      else if (pass) pass.focus();
+    }
+  }
+
+  function gateError(msg) {
+    const el = document.getElementById('gate-error');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.hidden = !msg;
+  }
+
+  function bindAuthGate() {
+    const loginBtn = document.getElementById('gate-login');
+    const signupBtn = document.getElementById('gate-signup');
+    const passEl = document.getElementById('gate-password');
+    if (!loginBtn) return;
+
+    function submit(kind) {
+      const emailEl = document.getElementById('gate-email');
+      const email = emailEl ? emailEl.value.trim() : '';
+      const password = passEl ? passEl.value : '';
+      if (!email || !password) { gateError('Inserisci email e password.'); return; }
+      gateError('');
+      loginBtn.disabled = true;
+      if (signupBtn) signupBtn.disabled = true;
+      const promise = kind === 'login' ? VF.Sync.signIn(email, password) : VF.Sync.signUp(email, password);
+      promise.then(function (result) {
+        if (result && result.needsConfirmation) {
+          gateError('Account creato: conferma la tua email, poi accedi.');
+          return null;
+        }
+        showAuthGate(false);
+        return syncAfterLogin('event');
+      }).catch(function (err) {
+        gateError('Errore: ' + ((err && err.message) ? err.message : 'accesso non riuscito'));
+      }).finally(function () {
+        loginBtn.disabled = false;
+        if (signupBtn) signupBtn.disabled = false;
+      });
+    }
+
+    loginBtn.addEventListener('click', function () { submit('login'); });
+    if (signupBtn) signupBtn.addEventListener('click', function () { submit('signup'); });
+    if (passEl) passEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') submit('login'); });
+  }
+
   function init() {
     VF.Sync.init();
+    bindAuthGate();
+    if (VF.Sync.enabled) showAuthGate(true);
 
     VF.loadState();
     applyQuery();
@@ -321,11 +379,13 @@
     VF.Sync.onAuthStateChange(function (event, session) {
       VF.Sync.user = session ? session.user : null;
       if ((event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'INITIAL_SESSION') && session && session.user) {
+        showAuthGate(false);
         if (VF.Sync._syncing) return;
         VF.Sync._syncing = true;
         syncAfterLogin('event').finally(function () { VF.Sync._syncing = false; });
       } else if (event === 'SIGNED_OUT') {
         VF.Sync._syncing = false;
+        showAuthGate(true);
         VF.render();
       }
     });
@@ -334,6 +394,7 @@
     if (VF.Sync.enabled) {
       VF.Sync.getSession().then(function (session) {
         if (session && VF.Sync.isSignedIn()) {
+          showAuthGate(false);
           if (VF.Sync._syncing) return;
           VF.Sync._syncing = true;
           return syncAfterLogin('restore').finally(function () { VF.Sync._syncing = false; });
