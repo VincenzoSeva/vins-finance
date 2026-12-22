@@ -105,7 +105,7 @@
         '</section>' +
         '<section class="card danger-card">' +
           '<div class="card-head"><span class="card-ico card-ico--danger">' + VF.icon('reset', 20) + '</span><div><h2 class="card-title">Ripristina dati iniziali</h2><p class="card-sub">Riporta l\'app ai dati estratti dal file Excel originale</p></div></div>' +
-          '<p class="card-text">Verranno azzerati budget, simulazioni, anni aggiunti e modifiche; i dati di Vins (2023–2027) e Lella (2024–2026) tornano quelli originali. Esporta prima un backup se vuoi conservare le modifiche.</p>' +
+          '<p class="card-text">Verranno azzerati budget, simulazioni, anni aggiunti e modifiche; i dati di Vins (2023–2027) e Lella (2025–2027) tornano quelli originali. Esporta prima un backup se vuoi conservare le modifiche.</p>' +
           '<div class="btn-row"><button type="button" class="btn btn-danger btn-sm" data-action="reset-data">' + VF.icon('reset', 16) + ' Ripristina dati iniziali</button></div>' +
         '</section>';
     },
