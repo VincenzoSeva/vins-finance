@@ -92,12 +92,10 @@
           vins: { name: 'Vins', fullName: 'Vincenzo', years: {} },
           lella: { name: 'Lella', fullName: 'Lella', years: {} }
         },
-        startBalances: { vins: 0, lella: 0 },
         budgets: { vins: { total: 0, categories: {} }, lella: { total: 0, categories: {} } }
       };
 
       if (vs) {
-        out.startBalances.vins = num(vs, 'K', 45) || 0;
 
         function buildVinsYear(firstRow, expCols, stipCol, ticketCol, vintedCol, altreCol, monthNoteCol, extraRows, extraCol, comments) {
           const months = [];
