@@ -231,17 +231,6 @@
     view.onkeydown = v.onKeydown ? function (e) { v.onKeydown(e); } : null;
     updateSavePill();
     if (opts && opts.scroll) window.scrollTo(0, 0);
-    if (VF.state.ui.quickExpense) {
-      VF.state.ui.quickExpense = false;
-      setTimeout(function () {
-        const el = document.getElementById('quick-expense-card');
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          const inp = el.querySelector('#quick-expense-amount');
-          if (inp) inp.focus();
-        }
-      }, 50);
-    }
   };
 
   function setProfile(p) {
@@ -343,8 +332,6 @@
     if (qm != null && qm !== '') { const mi = parseInt(qm, 10); if (mi >= 0 && mi <= 11) st.ui.month[p] = mi; }
     const qbm = q.get('bm');
     if (qbm != null && qbm !== '') { const bi = parseInt(qbm, 10); if (bi >= 0 && bi <= 11) st.ui.budgetMonth[p] = bi; }
-    if (q.get('atab') === 'previsione') st.ui.analisiTab = 'previsione';
-    if (q.get('atab') === 'confronto') st.ui.analisiTab = 'confronto';
     if (q.get('btab') === 'totale') st.ui.budgetTab = 'totale';
     if (q.get('btab') === 'categorie') st.ui.budgetTab = 'categorie';
     if (q.get('allcats') === '1') st.ui.showAllCats = true;
