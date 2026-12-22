@@ -7,7 +7,6 @@
   VF.clone = function (o) { return JSON.parse(JSON.stringify(o)); };
   VF.num = function (v) { const n = Number(v); return isFinite(n) ? n : 0; };
   VF.round2 = function (n) { return Math.round((VF.num(n) + Number.EPSILON) * 100) / 100; };
-  VF.uid = function () { return 'x' + Math.random().toString(36).slice(2, 9); };
 
   VF.emptyMonth = function () {
     return { income: {}, expense: {}, tax: 0, ticket: 0, notes: {}, extra: [] };
@@ -26,10 +25,8 @@
         month: { vins: 11, lella: 11 },
         budgetMonth: { vins: 11, lella: 11 },
         tab: 'dashboard',
-        analisiTab: 'confronto',
         showAllCats: false,
         budgetTab: 'categorie',
-        sim: { vins: null, lella: null },
         compare: { vins: { a: '2025', b: '2026' }, lella: { a: '2025', b: '2026' } }
       }
     };
@@ -107,7 +104,6 @@
     const ui = Object.assign({}, def.ui, out.ui || {});
     ui.profile = VF.PROFILES[ui.profile] ? ui.profile : 'vins';
     ui.tab = VF.TABS.some(function (t) { return t.id === ui.tab; }) ? ui.tab : 'dashboard';
-    if (ui.analisiTab !== 'previsione') ui.analisiTab = 'confronto';
     if (ui.budgetTab !== 'totale') ui.budgetTab = 'categorie';
     ui.showAllCats = !!ui.showAllCats;
     ui.year = Object.assign({ vins: '2026', lella: '2026' }, ui.year || {});
@@ -123,7 +119,6 @@
         ui[k][p] = v;
       });
     });
-    if (!ui.sim || typeof ui.sim !== 'object') ui.sim = { vins: null, lella: null };
     if (!ui.compare || typeof ui.compare !== 'object') ui.compare = { vins: null, lella: null };
     const defCmp = (def.ui && def.ui.compare) || {};
     ['vins', 'lella'].forEach(function (p) {
@@ -212,7 +207,6 @@
 
   /* ---------------- accessor ---------------- */
   VF.profile = function () { return VF.state.ui.profile; };
-  VF.pmeta = function (p) { return VF.PROFILES[p || VF.profile()]; };
   VF.currentYear = function (p) { return String(VF.state.ui.year[p || VF.profile()]); };
   VF.years = function (p) { return Object.keys(VF.state.profiles[p].years).sort(); };
   VF.yearData = function (p, y) { p = p || VF.profile(); y = y || VF.currentYear(p); return VF.state.profiles[p].years[y]; };
@@ -241,13 +235,6 @@
     const incOrder = VF.INCOME[p].map(function (c) { return c.id; });
     inc.sort(function (a, b) { return incOrder.indexOf(a) - incOrder.indexOf(b); });
     return { income: inc, expense: exp };
-  };
-
-  VF.allCats = function (p) {
-    return {
-      income: VF.INCOME[p].map(function (c) { return c.id; }),
-      expense: VF.EXPENSE[p].map(function (c) { return c.id; })
-    };
   };
 
   /* ---------------- calcoli ---------------- */
@@ -412,7 +399,6 @@
   VF.eur0 = function (n) { return nfEuro0.format(VF.num(n)); };
   VF.eur2 = function (n) { return nfEuro2.format(VF.num(n)); };
   VF.signed = function (n) { n = VF.num(n); return (n > 0 ? '+' : '') + nfEuro.format(n); };
-  VF.signed0 = function (n) { n = VF.num(n); return (n > 0 ? '+' : '') + nfEuro0.format(n); };
   VF.pct = function (ratio, digits) {
     if (ratio == null || !isFinite(ratio)) return '—';
     return (ratio * 100).toLocaleString('it-IT', { maximumFractionDigits: digits == null ? 0 : digits, minimumFractionDigits: digits == null ? 0 : digits }) + '%';
@@ -446,16 +432,12 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   };
-  VF.cap = function (s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); };
 
   VF.todayISO = function () {
     const d = new Date();
     const m = String(d.getMonth() + 1).padStart(2, '0');
     const g = String(d.getDate()).padStart(2, '0');
     return d.getFullYear() + '-' + m + '-' + g;
-  };
-  VF.nowTime = function () {
-    return new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
   };
 
   /* ---------------- download / backup ---------------- */
