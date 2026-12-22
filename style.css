@@ -1308,3 +1308,21 @@ button { -webkit-tap-highlight-color: transparent; }
 .auth-error { margin: 0 0 12px; color: var(--rose); font-size: 13px; }
 .auth-error[hidden] { display: none; }
 .auth-actions { display: grid; gap: 8px; }
+
+/* ---------- Foto decorativa profilo Vins ---------- */
+.profile-photo {
+  position: fixed; inset: 0 0 0 var(--sidebar-w);
+  z-index: 0; overflow: hidden; pointer-events: none;
+}
+.profile-photo img {
+  position: absolute; right: -4%; bottom: -6%;
+  width: min(52vw, 720px); max-width: 70%;
+  opacity: .1; filter: saturate(.85);
+  -webkit-mask-image: radial-gradient(ellipse at 70% 80%, #000 0%, rgba(0, 0, 0, .6) 45%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 70% 80%, #000 0%, rgba(0, 0, 0, .6) 45%, transparent 75%);
+}
+body[data-profile="lella"] .profile-photo { display: none; }
+@media (max-width: 900px) {
+  .profile-photo { inset: 0; }
+  .profile-photo img { width: 70vw; opacity: .08; }
+}
