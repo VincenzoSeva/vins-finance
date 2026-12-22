@@ -17,7 +17,6 @@
     if (extraExp > 0) rows.push('<div class="sum-row sum-row--sub"><dt>di cui voci extra</dt><dd class="num">' + VF.eur(extraExp) + '</dd></div>');
     if (p === 'vins') rows.push('<div class="sum-row sum-row--muted"><dt>Ticket (fuori dal netto)</dt><dd class="num">' + VF.eur(s.ticket) + '</dd></div>');
     const rate = s.rate == null ? '—' : VF.pct(s.rate);
-    const bal = VF.balanceAtMonth(p, y, mi);
     let lordoNetto = '';
     if (p === 'lella') {
       const taxRate = s.income > 0 ? s.tax / s.income : null;
@@ -35,8 +34,7 @@
       '<div class="summary-head"><span class="eyebrow">Riepilogo mese</span><h3>' + VF.MONTHS_CAP[mi] + ' ' + y + '</h3>' + (VF.isForecast(p, y) ? '<span class="badge badge-forecast">' + VF.icon('sparkles', 12) + ' Previsione</span>' : '') + '</div>' +
       '<dl class="sum-rows">' + rows.join('') + '</dl>' +
       '<div class="sum-total"><span>Risparmio del mese</span><strong class="num ' + (s.saving >= 0 ? 'pos' : 'neg') + '">' + VF.signed(s.saving) + '</strong><small>Tasso di risparmio: ' + rate + '</small></div>' +
-      lordoNetto +
-      '<div class="sum-foot"><span>Saldo stimato a fine mese</span><strong class="num">' + VF.eur(bal) + '</strong></div>';
+      lordoNetto;
   }
 
   function budgetHint(p, catId, m) {
