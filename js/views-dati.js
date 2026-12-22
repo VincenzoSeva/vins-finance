@@ -105,7 +105,7 @@
         '</section>' +
         '<section class="card danger-card">' +
           '<div class="card-head"><span class="card-ico card-ico--danger">' + VF.icon('reset', 20) + '</span><div><h2 class="card-title">Ripristina dati iniziali</h2><p class="card-sub">Riporta l\'app ai dati estratti dal file Excel originale</p></div></div>' +
-          '<p class="card-text">Verranno azzerati budget, simulazioni, anni aggiunti e modifiche; i dati di Vins (2024–2027) e Lella (2025–2027) tornano quelli originali. Esporta prima un backup se vuoi conservare le modifiche.</p>' +
+          '<p class="card-text">Verranno azzerati budget, anni aggiunti e modifiche; i dati di Vins (2024–2027) e Lella (2025–2027) tornano quelli originali. Esporta prima un backup se vuoi conservare le modifiche.</p>' +
           '<div class="btn-row"><button type="button" class="btn btn-danger btn-sm" data-action="reset-data">' + VF.icon('reset', 16) + ' Ripristina dati iniziali</button></div>' +
         '</section>';
     },
@@ -199,7 +199,6 @@
             delete VF.state.profiles[q].years[yr];
             const left = VF.years(q);
             if (String(VF.state.ui.year[q]) === yr) VF.state.ui.year[q] = left[left.length - 1];
-            if (VF.state.ui.sim && VF.state.ui.sim[q] && String(VF.state.ui.sim[q].year) === yr) VF.state.ui.sim[q] = null;
             if (VF.state.ui.compare && VF.state.ui.compare[q]) {
               const c = VF.state.ui.compare[q];
               if (String(c.a) === yr) c.a = null;
