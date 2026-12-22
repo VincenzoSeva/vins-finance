@@ -1308,3 +1308,19 @@ button { -webkit-tap-highlight-color: transparent; }
 .auth-error { margin: 0 0 12px; color: var(--rose); font-size: 13px; }
 .auth-error[hidden] { display: none; }
 .auth-actions { display: grid; gap: 8px; }
+
+/* ---------- Apple HIG: target touch >= 44px e testo minimo leggibile ---------- */
+@media (pointer: coarse) {
+  .nav-link { min-height: 44px; }
+  .year-pill { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  .btn, .btn-sm { min-height: 44px; }
+  .profile-card { min-height: 44px; }
+  .skip-link { min-height: 44px; display: inline-flex; align-items: center; }
+}
+@media (max-width: 900px) {
+  .bn-item { min-height: 44px; font-size: .7rem; }
+}
+.side-label { font-size: .7rem; }
+.brand-sub { font-size: .72rem; }
+.side-local { font-size: .72rem; }
+.side-foot p { font-size: .74rem; }
