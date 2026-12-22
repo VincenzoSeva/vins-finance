@@ -92,6 +92,76 @@
     if (okBtn) okBtn.focus();
   };
 
+  /* Aggiunta spesa rapida: pannello immediato, disponibile ovunque */
+  VF.openQuickExpense = function () {
+    const root = document.getElementById('modal-root');
+    if (!root || root.querySelector('.quick-sheet')) return;
+    const p = VF.state.ui.profile;
+    const y = String(VF.state.ui.year[p]);
+    const mi = VF.state.ui.month[p];
+    const cats = VF.EXPENSE[p];
+    const groups = VF.GROUPS.map(function (g) {
+      const list = cats.filter(function (c) { return (c.group || 'svago') === g.id; });
+      if (!list.length) return '';
+      return '<optgroup label="' + esc(g.label) + '">' + list.map(function (c) {
+        return '<option value="' + esc(c.id) + '">' + esc(c.label) + '</option>';
+      }).join('') + '</optgroup>';
+    }).join('');
+    root.innerHTML = '<div class="modal-backdrop">' +
+      '<div class="modal quick-sheet" role="dialog" aria-modal="true" aria-labelledby="qs-title">' +
+        '<div class="modal-head"><h2 id="qs-title">Aggiungi spesa</h2>' +
+        '<button type="button" class="icon-btn modal-x" data-qs="cancel" aria-label="Chiudi">' + VF.icon('close', 18) + '</button></div>' +
+        '<div class="modal-body qs-body">' +
+          '<p class="qs-sub">Va su ' + esc(VF.PROFILES[p].name) + ' · ' + esc(VF.MONTHS_CAP[mi]) + ' ' + esc(y) + '</p>' +
+          '<div class="field-block"><label class="field-label" for="qs-amount">Importo</label>' +
+            '<div class="money-input money-input--lg"><span>€</span><input id="qs-amount" class="input amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div></div>' +
+          '<div class="field-block"><label class="field-label" for="qs-cat">Categoria</label>' +
+            '<select id="qs-cat" class="select">' + groups + '</select></div>' +
+          '<div class="field-block"><label class="field-label" for="qs-note">Nota (facoltativa)</label>' +
+            '<input id="qs-note" class="input" placeholder="Es. cena fuori, bolletta…" maxlength="300"></div>' +
+        '</div>' +
+        '<div class="modal-actions qs-actions">' +
+          '<button type="button" class="btn btn-ghost" data-qs="cancel">Annulla</button>' +
+          '<button type="button" class="btn btn-primary" data-qs="ok">' + VF.icon('plus', 15) + ' Aggiungi</button>' +
+        '</div>' +
+      '</div></div>';
+    const backdrop = root.querySelector('.modal-backdrop');
+    const amountEl = root.querySelector('#qs-amount');
+    const catEl = root.querySelector('#qs-cat');
+    const noteEl = root.querySelector('#qs-note');
+    function close() {
+      root.innerHTML = '';
+      document.removeEventListener('keydown', onKey, true);
+    }
+    function submit() {
+      const amount = VF.parseAmount(amountEl.value);
+      if (!(amount > 0)) { VF.toast('Inserisci un importo maggiore di zero.', 'err'); amountEl.focus(); return; }
+      const cat = catEl.value;
+      const m = VF.monthData(p, y, mi);
+      m.expense[cat] = VF.round2((VF.num(m.expense[cat]) || 0) + amount);
+      const note = (noteEl.value || '').trim();
+      if (note) {
+        const key = 'expense.' + cat;
+        const prev = m.notes[key] || '';
+        m.notes[key] = prev ? prev + '; ' + note : note;
+      }
+      VF.persist();
+      VF.render();
+      VF.toast('Spesa di ' + VF.eur(amount) + ' aggiunta a ' + VF.expenseCat(p, cat).label, 'ok');
+      close();
+    }
+    function onKey(e) {
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key === 'Enter' && (e.target === amountEl || e.target === noteEl)) { e.preventDefault(); submit(); }
+    }
+    backdrop.addEventListener('mousedown', function (e) { if (e.target === backdrop) close(); });
+    root.querySelectorAll('[data-qs]').forEach(function (btn) {
+      btn.addEventListener('click', function () { if (btn.getAttribute('data-qs') === 'ok') submit(); else close(); });
+    });
+    document.addEventListener('keydown', onKey, true);
+    setTimeout(function () { amountEl.focus(); }, 30);
+  };
+
   function profileSwitchHtml(compact) {
     const cur = VF.state.ui.profile;
     return ['vins', 'lella'].map(function (id) {
@@ -217,7 +287,7 @@
     if (action === 'set-profile') { e.preventDefault(); setProfile(el.getAttribute('data-profile')); }
     else if (action === 'go-tab') { e.preventDefault(); setTab(el.getAttribute('data-tab')); }
     else if (action === 'set-year') { e.preventDefault(); setYear(el.getAttribute('data-year')); }
-    else if (action === 'quick-expense') { e.preventDefault(); VF.state.ui.quickExpense = true; setTab('movimenti'); }
+    else if (action === 'quick-expense') { e.preventDefault(); VF.openQuickExpense(); }
     else if (action === 'add-year') { e.preventDefault(); handleAddYear(); }
   });
 
