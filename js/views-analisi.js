@@ -1,4 +1,4 @@
-/* Vins Finance - vista Analisi: shell, confronto anni (la previsione è in views-previsione.js) */
+/* Vins Finance - vista Analisi: confronto anni */
 (function () {
   const VF = window.VF, esc = VF.esc;
   VF.views = VF.views || {};
@@ -146,39 +146,21 @@
   VF.views.analisi = {
     render: function () {
       const p = VF.profile(), meta = VF.PROFILES[p];
-      const tab = VF.state.ui.analisiTab === 'previsione' ? 'previsione' : 'confronto';
-      const body = tab === 'previsione'
-        ? (VF._analisiPrev ? VF._analisiPrev.render(p) : '')
-        : renderConfronto(p);
       return '' +
         '<div class="view-head">' +
-          '<div><div class="eyebrow">' + esc(meta.fullName) + ' · Analisi</div><h1>Analisi</h1><p>Confronta gli anni e simula la previsione del prossimo.</p></div>' +
+          '<div><div class="eyebrow">' + esc(meta.fullName) + ' · Analisi</div><h1>Analisi</h1><p>Confronta gli anni tra loro.</p></div>' +
         '</div>' +
-        '<div class="seg analisi-tabs" role="tablist" aria-label="Tipo di analisi">' +
-          '<button type="button" role="tab" aria-selected="' + (tab === 'confronto') + '" class="' + (tab === 'confronto' ? 'is-active' : '') + '" data-action="set-analisi-tab" data-tab="confronto">' + VF.icon('analysis', 16) + ' Confronto anni</button>' +
-          '<button type="button" role="tab" aria-selected="' + (tab === 'previsione') + '" class="' + (tab === 'previsione' ? 'is-active' : '') + '" data-action="set-analisi-tab" data-tab="previsione">' + VF.icon('sparkles', 16) + ' Previsione</button>' +
-        '</div>' +
-        '<div class="analisi-body">' + body + '</div>';
+        '<div class="analisi-body">' + renderConfronto(p) + '</div>';
     },
 
     onClick: function (e) {
       const btn = e.target.closest('[data-action]');
-      if (btn) {
-        const action = btn.getAttribute('data-action');
+      if (btn && btn.getAttribute('data-action') === 'swap-compare') {
         const p = VF.profile();
-        if (action === 'set-analisi-tab') {
-          VF.state.ui.analisiTab = btn.getAttribute('data-tab') === 'previsione' ? 'previsione' : 'confronto';
-          VF.persist(); VF.render();
-          return;
-        }
-        if (action === 'swap-compare') {
-          const c = cmpState(p);
-          VF.state.ui.compare[p] = { a: c.b, b: c.a };
-          VF.persist(); VF.render();
-          return;
-        }
+        const c = cmpState(p);
+        VF.state.ui.compare[p] = { a: c.b, b: c.a };
+        VF.persist(); VF.render();
       }
-      if (VF._analisiPrev && VF._analisiPrev.onClick) VF._analisiPrev.onClick(e);
     },
 
     onChange: function (e) {
@@ -189,17 +171,7 @@
         c[t.getAttribute('data-cmp')] = t.value;
         VF.state.ui.compare[p] = { a: c.a, b: c.b };
         VF.persist(); VF.render();
-        return;
       }
-      if (VF._analisiPrev && VF._analisiPrev.onChange) VF._analisiPrev.onChange(e);
-    },
-
-    onInput: function (e) {
-      if (VF._analisiPrev && VF._analisiPrev.onInput) VF._analisiPrev.onInput(e);
-    },
-
-    onKeydown: function (e) {
-      if (VF._analisiPrev && VF._analisiPrev.onKeydown) VF._analisiPrev.onKeydown(e);
     }
   };
 })();
