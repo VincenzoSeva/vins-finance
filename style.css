@@ -239,7 +239,6 @@ button { -webkit-tap-highlight-color: transparent; }
 .save-pill--err { border-color: rgba(251, 113, 133, .5); color: #fecdd3; }
 .save-pill--err .save-dot { background: var(--rose); box-shadow: 0 0 0 3px rgba(251, 113, 133, .2); }
 
-.mobile-profile { display: none; align-items: center; gap: 4px; }
 .mp-btn {
   display: inline-flex; align-items: center; gap: 5px;
   height: 30px; padding: 0 9px 0 4px;
@@ -1026,7 +1025,6 @@ button { -webkit-tap-highlight-color: transparent; }
   .topbar { padding: 8px 16px; gap: 8px; min-height: 54px; }
   .mobile-brand { display: inline; }
   .top-context { display: none; }
-  .mobile-profile { display: flex; }
 
   .view { padding: 20px 18px calc(88px + env(safe-area-inset-bottom)); }
 
@@ -1285,4 +1283,11 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 @media (pointer: coarse) {
   .mp-btn { min-height: 44px; }
+}
+
+/* ---------- Selettore profilo accanto ai titoli (mobile) ---------- */
+.view-head-profile { display: none; margin-left: auto; }
+@media (max-width: 900px) {
+  .view-head { align-items: center; }
+  .view-head-profile { display: flex; align-items: center; gap: 4px; }
 }
