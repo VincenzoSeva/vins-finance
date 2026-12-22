@@ -1,4 +1,4 @@
-/* Vins Finance - grafici SVG fatti a mano (nessuna libreria esterna) */
+﻿/* Vins Finance - grafici SVG fatti a mano (nessuna libreria esterna) */
 (function () {
   const VF = window.VF;
 
@@ -63,7 +63,7 @@
           const bx = startX + j * (barW + 2);
           const by = y(v);
           const bh = Math.max(1.5, padT + innerH - by);
-          svg += '<rect x="' + bx.toFixed(2) + '" y="' + by.toFixed(2) + '" width="' + barW.toFixed(2) + '" height="' + bh.toFixed(2) + '" rx="' + Math.min(3, barW / 2).toFixed(2) + '" fill="' + s.color + '" class="chart-bar"><title>' + VF.esc(String(lab) + ' · ' + s.name + ': ' + VF.eur(v)) + '</title></rect>';
+          svg += '<rect x="' + bx.toFixed(2) + '" y="' + by.toFixed(2) + '" width="' + barW.toFixed(2) + '" height="' + bh.toFixed(2) + '" rx="' + Math.min(3, barW / 2).toFixed(2) + '" fill="' + s.color + '" class="chart-bar"><title>' + VF.esc(String(lab) + ' Â· ' + s.name + ': ' + VF.eur(v)) + '</title></rect>';
         }
       });
       if (i % labelEvery === 0) {
@@ -119,7 +119,7 @@
     return svg;
   };
 
-  /* Donut: items [{label, value, color}] già aggregati */
+  /* Donut: items [{label, value, color}] giÃ  aggregati */
   VF.chartDonut = function (items) {
     const total = items.reduce(function (a, it) { return a + VF.num(it.value); }, 0);
     const r = 62, cx = 84, cy = 84, sw = 24;
@@ -138,66 +138,5 @@
     }
     svg += '</svg>';
     return svg;
-  };
-
-  /* Linea/area per il saldo cumulato (simulatore previsione) */
-  VF.chartCumulative = function (values, opts) {
-    opts = opts || {};
-    const narrow = window.matchMedia('(max-width: 700px)').matches;
-    const W = narrow ? 360 : 720;
-    const H = opts.height || (narrow ? 210 : 240);
-    const padL = narrow ? 44 : 54;
-    const padR = 12;
-    const padT = 14;
-    const padB = 26;
-    const innerW = W - padL - padR;
-    const innerH = H - padT - padB;
-    const color = opts.color || '#34d399';
-    const vals = values.map(function (v) { return VF.num(v); });
-    const rawMin = Math.min.apply(null, vals.concat([0]));
-    const rawMax = Math.max.apply(null, vals.concat([0]));
-    const span = Math.max(1, rawMax - rawMin);
-    const padSpan = span * 0.12;
-    const step = niceStep((span + padSpan * 2) / 4);
-    const yMin = Math.floor((rawMin - padSpan) / step) * step;
-    const yMax = Math.ceil((rawMax + padSpan) / step) * step;
-    const y = function (v) { return padT + innerH - ((v - yMin) / (yMax - yMin)) * innerH; };
-    const n = vals.length;
-    const x = function (i) { return n <= 1 ? padL + innerW / 2 : padL + (innerW * i) / (n - 1); };
-    const uid = 'g' + Math.random().toString(36).slice(2, 8);
-    let svg = '<svg class="chart-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + VF.esc(opts.aria || 'Saldo cumulato mese per mese') + '" preserveAspectRatio="xMidYMid meet">';
-    svg += '<defs><linearGradient id="' + uid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + color + '" stop-opacity=".32"/><stop offset="100%" stop-color="' + color + '" stop-opacity="0"/></linearGradient></defs>';
-    const ticks = 4;
-    for (let t = 0; t <= ticks; t++) {
-      const val = yMin + ((yMax - yMin) * t) / ticks;
-      const yy = y(val);
-      const isZero = Math.abs(val) < 1e-6;
-      svg += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '" class="chart-grid' + (isZero ? ' chart-base' : '') + '"/>';
-      svg += '<text x="' + (padL - 6) + '" y="' + (yy + 3.5).toFixed(1) + '" text-anchor="end" class="chart-axis">' + axisLabel(val) + '</text>';
-    }
-    const linePts = vals.map(function (v, i) { return x(i).toFixed(1) + ',' + y(v).toFixed(1); }).join(' ');
-    const baseY = y(Math.max(yMin, Math.min(0, yMax)));
-    const areaD = 'M' + x(0).toFixed(1) + ',' + baseY.toFixed(1) + ' L' + linePts.replace(/ /g, ' L') + ' L' + x(n - 1).toFixed(1) + ',' + baseY.toFixed(1) + ' Z';
-    svg += '<path d="' + areaD + '" fill="url(#' + uid + ')"/>';
-    svg += '<polyline points="' + linePts + '" fill="none" stroke="' + color + '" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>';
-    const every = narrow ? 2 : 1;
-    vals.forEach(function (v, i) {
-      const cx = x(i), cy = y(v);
-      svg += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (i === n - 1 ? 4 : 2.8) + '" fill="#0b1322" stroke="' + color + '" stroke-width="2"><title>' + VF.esc((VF.MONTHS_CAP[i] || '') + ': ' + VF.eur(v)) + '</title></circle>';
-      if (i % every === 0 || i === n - 1) {
-        svg += '<text x="' + cx.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" class="chart-axis">' + (VF.MONTHS_SHORT[i] || '') + '</text>';
-      }
-    });
-    svg += '</svg>';
-    return svg;
-  };
-
-  /* Mini barre orizzontali per confronto anni (usato in Analisi) */
-  VF.chartYears = function (years, rows) {
-    // rows: [{year, income, expense}] -> usa grouped bars con etichette anni
-    return VF.chartGroupedBars(years.map(String), [
-      { name: 'Entrate nette', color: '#34d399', values: rows.map(function (r) { return r.income; }) },
-      { name: 'Uscite', color: '#fb7185', values: rows.map(function (r) { return r.expense; }) }
-    ], { aria: 'Entrate e uscite per anno', height: 240 });
   };
 })();
