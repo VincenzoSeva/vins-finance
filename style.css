@@ -1,5 +1,5 @@
-/* ==========================================================================
-   Vins Finance · stile dark finance, responsive mobile-first
+﻿/* ==========================================================================
+   Vins Finance Â· stile dark finance, responsive mobile-first
    ========================================================================== */
 
 :root {
@@ -873,78 +873,6 @@ button { -webkit-tap-highlight-color: transparent; }
 .data-table td .delta { padding: 2px 7px; font-size: .72rem; }
 .data-table td[colspan] { text-align: center; padding: 18px 8px; }
 
-/* ---------- previsione / simulatore ---------- */
-.sim-head {
-  display: flex; align-items: flex-start; justify-content: space-between; gap: 14px 18px; flex-wrap: wrap;
-  padding: 16px 18px; margin-bottom: 14px;
-}
-.sim-head-text { flex: 1 1 320px; min-width: 0; }
-.sim-head .card-sub { font-size: .81rem; line-height: 1.5; }
-.sim-controls { display: flex; align-items: flex-end; gap: 8px 10px; flex-wrap: wrap; }
-.sim-buttons { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.sim-target-chip {
-  display: flex; flex-direction: column; gap: 2px;
-  padding: 6px 12px; border-radius: 10px;
-  border: 1px solid var(--border); background: rgba(7, 11, 20, .45);
-}
-.sim-target-chip span { font-size: .62rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); }
-.sim-target-chip strong { font-size: .95rem; font-weight: 740; }
-
-.sim-layout { display: grid; grid-template-columns: minmax(0, 1fr) 342px; gap: 16px; align-items: start; }
-.sim-main { grid-column: 1; grid-row: 1; }
-.sim-side { grid-column: 2; grid-row: 1; position: sticky; top: 76px; min-width: 0; }
-.sim-results-card { padding: 16px 17px; }
-.sim-res-head {
-  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
-  padding-bottom: 10px; margin-bottom: 6px; border-bottom: 1px solid var(--border);
-}
-.sim-res-head h3 { font-size: 1.04rem; font-weight: 730; letter-spacing: -.02em; margin-top: 2px; }
-.sim-highlight {
-  display: flex; flex-direction: column; gap: 2px;
-  margin-top: 10px; padding: 12px 13px; border-radius: 12px;
-  border: 1px solid rgba(52, 211, 153, .26);
-  background: linear-gradient(135deg, rgba(52, 211, 153, .12), rgba(52, 211, 153, .04));
-}
-.sim-highlight.is-neg {
-  border-color: rgba(251, 113, 133, .3);
-  background: linear-gradient(135deg, rgba(251, 113, 133, .12), rgba(251, 113, 133, .04));
-}
-.sim-highlight > span { font-size: .65rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--text-2); }
-.sim-highlight strong { font-size: 1.55rem; font-weight: 790; letter-spacing: -.03em; line-height: 1.15; }
-.sim-highlight.is-pos strong { color: #6ee7b7; }
-.sim-highlight.is-neg strong { color: #fda4af; }
-.sim-highlight small { font-size: .72rem; color: var(--text-2); }
-.sim-vs { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-.sim-balance {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  margin-top: 10px; padding: 10px 12px; border-radius: 11px;
-  border: 1px solid rgba(148, 163, 184, .1); background: rgba(7, 11, 20, .36);
-}
-.sim-balance > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.sim-balance span { font-size: .63rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--text-2); }
-.sim-balance strong { font-size: .98rem; font-weight: 730; }
-.sim-arrow { color: var(--muted) !important; font-size: .9rem !important; letter-spacing: 0 !important; }
-.sim-chart { margin: 12px 0; }
-.sim-chart-head {
-  display: flex; align-items: baseline; justify-content: space-between; gap: 4px 8px; flex-wrap: wrap;
-  font-size: .75rem; font-weight: 650; color: var(--text-2); margin-bottom: 2px;
-}
-.sim-results-card .btn-block { margin-top: 2px; }
-
-.sim-fields-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 10px 12px; }
-.sim-field {
-  display: flex; flex-direction: column; gap: 6px; min-width: 0;
-  padding: 9px 10px; border-radius: 11px;
-  border: 1px solid rgba(148, 163, 184, .1); background: rgba(7, 11, 20, .32);
-}
-.sim-field:focus-within { border-color: rgba(var(--accent-rgb), .3); }
-.sim-field label {
-  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-  font-size: .78rem; font-weight: 620; color: var(--text);
-}
-.sim-field label small { font-size: .64rem; font-weight: 500; color: var(--muted); }
-.sim-field--rate { border-color: rgba(251, 113, 133, .22); }
-
 /* ---------- dati & backup ---------- */
 .data-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
 .balance-edit { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; }
@@ -1080,7 +1008,6 @@ button { -webkit-tap-highlight-color: transparent; }
   .dash-grid > .chart-card { grid-column: span 12; }
   .dash-grid > .card:not(.chart-card):not(.stack),
   .dash-grid > .stack { grid-column: span 6; }
-  .sim-layout { grid-template-columns: minmax(0, 1fr) 320px; }
   .mov-layout { grid-template-columns: minmax(0, 1fr) 310px; }
 }
 
@@ -1091,10 +1018,9 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 @media (max-width: 1020px) {
-  .mov-layout, .sim-layout { grid-template-columns: 1fr; }
-  .sticky-stack, .sim-side { position: static; }
+  .mov-layout { grid-template-columns: 1fr; }
+  .sticky-stack { position: static; }
   .mov-side { order: -1; }
-  .sim-side, .sim-main { grid-column: auto; grid-row: auto; }
   .cmp-hint { text-align: left; margin-left: 0; max-width: none; }
 }
 
@@ -1198,16 +1124,6 @@ button { -webkit-tap-highlight-color: transparent; }
   .data-table { font-size: .75rem; }
   .data-table th, .data-table td { padding: 7px 6px; }
 
-  .sim-head { padding: 14px 13px; }
-  .sim-controls { width: 100%; }
-  .sim-controls .select-field { flex: 1 1 130px; }
-  .sim-buttons { width: 100%; }
-  .sim-buttons .btn { flex: 1 1 auto; }
-  .sim-results-card { padding: 14px 13px; }
-  .sim-fields-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
-  .sim-field { padding: 8px; }
-  .sim-field label { font-size: .74rem; }
-  .sim-balance strong { font-size: .9rem; }
 
   .year-profiles { gap: 10px; }
   .add-year { grid-template-columns: 1fr 1fr; }
@@ -1237,8 +1153,6 @@ button { -webkit-tap-highlight-color: transparent; }
   .cmp-card { padding: 9px 10px; }
   .cmp-val strong { font-size: .88rem; }
   .cmp-year { font-size: .56rem; }
-  .sim-fields-grid { grid-template-columns: 1fr 1fr; }
-  .sim-field .money-input .input { font-size: .8rem; }
   .modal-actions { flex-direction: column-reverse; }
   .modal-actions .btn { width: 100%; }
   .year-bar { max-width: 100%; }
@@ -1246,7 +1160,6 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 @media (max-width: 370px) {
-  .sim-fields-grid { grid-template-columns: 1fr; }
   .cmp-grid { grid-template-columns: 1fr; }
   .kpi-grid { gap: 8px; }
 }
