@@ -63,6 +63,11 @@
   <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="false"></div>
   <div id="modal-root"></div>
 
+  <!-- Azione rapida: aggiungi spesa (visibile su mobile) -->
+  <button id="fab-add" type="button" class="fab" data-action="quick-expense" aria-label="Aggiungi spesa">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+
   <!-- Gate di accesso: richiede il login prima di usare l'app -->
   <div id="auth-gate" class="auth-gate" hidden>
     <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
