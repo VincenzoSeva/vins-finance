@@ -33,8 +33,7 @@
 
   VF.views.dati = {
     render: function () {
-      const p = VF.profile(), meta = VF.PROFILES[p], y = VF.currentYear(p);
-      const cur = VF.state.startBalances[p];
+      const p = VF.profile(), meta = VF.PROFILES[p];
       const sizeKb = (new Blob([JSON.stringify(VF.state)]).size / 1024).toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
       const savedAt = VF.lastSavedAt ? VF.lastSavedAt.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '—';
       return '' +
@@ -43,7 +42,7 @@
         '</div>' +
         '<div class="data-grid">' +
           '<section class="card">' +
-            '<div class="card-head"><span class="card-ico">' + VF.icon('download', 20) + '</span><div><h2 class="card-title">Backup JSON</h2><p class="card-sub">Copia completa di dati, budget, simulazioni e impostazioni</p></div></div>' +
+            '<div class="card-head"><span class="card-ico">' + VF.icon('download', 20) + '</span><div><h2 class="card-title">Backup JSON</h2><p class="card-sub">Copia completa di dati, budget e impostazioni</p></div></div>' +
             '<p class="card-text">Il file JSON contiene tutto lo stato dell\'app per entrambi i profili. Usalo per trasferire i dati su un altro computer o prima di modifiche importanti.</p>' +
             '<div class="btn-row"><button type="button" class="btn btn-primary btn-sm" data-action="export-json">' + VF.icon('download', 16) + ' Esporta JSON</button>' +
             '<button type="button" class="btn btn-ghost btn-sm" data-action="import-json">' + VF.icon('upload', 16) + ' Importa JSON</button></div>' +
@@ -53,12 +52,6 @@
             '<p class="card-text">L\'export crea un file Excel con Riepilogo, un foglio per ogni profilo/anno, Budget e un foglio <code>_dati</code> nascosto. L\'import accetta il backup Excel dell\'app oppure il file originale <code>entrate_uscite.xlsx</code>.</p>' +
             '<div class="btn-row"><button type="button" class="btn btn-primary btn-sm" data-action="export-excel">' + VF.icon('download', 16) + ' Esporta Excel</button>' +
             '<button type="button" class="btn btn-ghost btn-sm" data-action="import-excel">' + VF.icon('upload', 16) + ' Importa Excel</button></div>' +
-          '</section>' +
-          '<section class="card">' +
-            '<div class="card-head"><span class="card-ico">' + VF.icon('wallet', 20) + '</span><div><h2 class="card-title">Saldo iniziale</h2><p class="card-sub">Saldo di partenza al 31/12/2023 per ' + esc(meta.fullName) + '</p></div></div>' +
-            '<p class="card-text">È il saldo da cui parte il calcolo del saldo cumulato. Per Vins corrisponde ai 10.300 € a fine 2023 del foglio originale; per Lella è 0.</p>' +
-            '<div class="balance-edit"><div class="money-input money-input--lg"><span>€</span><input class="input amount" type="text" inputmode="decimal" autocomplete="off" data-start-balance="1" value="' + esc(VF.fmtInput(cur)) + '" aria-label="Saldo iniziale"></div>' +
-            '<div class="balance-preview"><span>Saldo cumulato a fine ' + y + '</span><strong class="num" data-balance-preview>' + VF.eur(VF.cumulativeEnd(p, y)) + '</strong></div></div>' +
           '</section>' +
           '<section class="card">' +
             '<div class="card-head"><span class="card-ico">' + VF.icon('info', 20) + '</span><div><h2 class="card-title">Informazioni</h2><p class="card-sub">Salvataggio locale nel browser</p></div></div>' +
@@ -240,27 +233,6 @@
         VF.state.ui.year[q] = String(num);
         VF.persist(); VF.render();
         VF.toast('Anno ' + num + ' aggiunto come previsione per ' + VF.PROFILES[q].name, 'ok');
-      }
-    },
-
-    onInput: function (e) {
-      const t = e.target;
-      if (t.matches('input[data-start-balance]')) {
-        const p = VF.profile();
-        VF.state.startBalances[p] = VF.parseAmount(t.value);
-        VF.persist();
-        const prev = document.querySelector('[data-balance-preview]');
-        if (prev) prev.textContent = VF.eur(VF.cumulativeEnd(p, VF.currentYear(p)));
-      }
-    },
-
-    onChange: function (e) {
-      const t = e.target;
-      if (t.matches('input[data-start-balance]')) {
-        const p = VF.profile();
-        VF.state.startBalances[p] = VF.parseAmount(t.value);
-        t.value = VF.fmtInput(VF.state.startBalances[p]);
-        VF.persist(); VF.render();
       }
     }
   };
