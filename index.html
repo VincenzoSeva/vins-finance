@@ -125,6 +125,12 @@
 
   <script>
     if ('serviceWorker' in navigator) {
+      let vfReloading = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (vfReloading) return;
+        vfReloading = true;
+        location.reload();
+      });
       navigator.serviceWorker.register('./sw.js').catch(function () { });
     }
   </script>
